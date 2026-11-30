@@ -6,12 +6,8 @@
 // Review 2026-11-30: collect only numeric release ID, version, official URL, publication date,
 // prerelease flag and observation provenance. No credentials, bodies, authors or assets.
 // Single bounded page; missing observations never imply deletion. No schedule or automatic publishing.
-// Live network attempt: curl --max-time 8 to API endpoint failed DNS (HTTP 000);
-// web retrieval also could not access API JSON. Live data and network-path tests remain pending.
-// Offline validation: 14/14 assertions executed using exact serialized function definitions
-// in JS isolate; run Node CLI independently: node tools/lwc-release-metadata.mjs --self-test.
-// Explicit live read only: node tools/lwc-release-metadata.mjs --collect (no file or DB writes).
-// Do not use output in live UI until successful network-path tests and review.
+// --collect returns the raw filtered observation for review. The reviewed public projection
+// and failure/last-success handling are in lwc-snapshot.mjs. See docs/LWC_METADATA_REVIEW.md.
 const endpoint="https://api.github.com/repos/salesforce/lwc/releases?per_page=20&page=1";
 function validTime(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().replace(".000Z","Z")===s.replace(".000Z","Z");}
 
@@ -29,13 +25,15 @@ function normalize(rows,observedAt,synthetic=true){
 
 async function collect(fetcher,observedAt,signal){
  if(!validTime(observedAt))throw Error("invalid observation time");
- const resp=await fetcher(endpoint,{method:"GET",redirect:"error",credentials:"omit",headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2026-03-10"},signal});
+ const resp=await fetcher(endpoint,{method:"GET",redirect:"error",credentials:"omit",headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2026-03-10","User-Agent":"CRMInfo-public-release-metadata/0.4"},signal});
  if(resp.status!==200)throw Error("collection_http_"+resp.status);
- if(!/^application\/json\b/i.test(resp.headers.get("content-type")||""))throw Error("unexpected content type");
+ if((resp.headers.get("content-type")||"").split(";",1)[0].trim().toLowerCase()!=="application/json")throw Error("unexpected content type");
  if(!resp.body?.getReader)throw Error("missing response stream");
  const reader=resp.body.getReader(), decoder=new TextDecoder("utf-8",{fatal:true});let size=0,body="";
  try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>2_000_000)throw Error("response too large");body+=decoder.decode(value,{stream:true});}body+=decoder.decode();}finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
- const out=normalize(JSON.parse(body),observedAt,false);
+ let rows;
+ try{rows=JSON.parse(body);}catch{throw new SyntaxError("invalid JSON response");}
+ const out=normalize(rows,observedAt,false);
  return {...out,source_url:endpoint,observed_at:observedAt,coverage:"first_page_only",complete:false,status:out.rejected.length?"partial":"observed",publishable:false};
 }
 
@@ -70,9 +68,9 @@ function selfTest(){
  return t;
 }
 
-export {normalize,collect,reconcile,selfTest};
+export {endpoint,validTime,normalize,collect,reconcile,selfTest};
 if(process.argv[1]&&import.meta.url===new URL("file://"+process.argv[1]).href){
  if(process.argv[2]==="--self-test"){console.log(JSON.stringify(selfTest(),null,2));}
- else if(process.argv[2]==="--collect"){try{console.log(JSON.stringify(await collect(fetch,new Date().toISOString(),AbortSignal.timeout(10000)),null,2));}catch(e){console.error("Collection failed:",e.message);process.exitCode=1;}}
+ else if(process.argv[2]==="--collect"){try{console.log(JSON.stringify(await collect(fetch,new Date().toISOString(),AbortSignal.timeout(10000)),null,2));}catch(e){const status=/^collection_http_\d{3}$/.test(e.message)?e.message:"request_or_validation_error";console.error("Collection failed:",status);process.exitCode=1;}}
  else {console.error("Specify --self-test or --collect");process.exitCode=1;}
 }
