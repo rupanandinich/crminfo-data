@@ -1,0 +1,31 @@
+import { readFileSync } from "node:fs";
+import { validateRegistry, collectFixture, reconcile } from "../tools/fixture-collector.mjs";
+const registry=JSON.parse(readFileSync(new URL("../sources/registry.json",import.meta.url),"utf8"));
+function runTests(registry,validateRegistry,collectFixture,reconcile){
+ const tests=[];const check=(label,fn)=>{try{if(!fn())throw Error("assertion failed");tests.push({label,pass:true});}catch(e){tests.push({label,pass:false,error:String(e)});}};
+ const throws=fn=>{try{fn();return false;}catch{return true;}};
+ const clone=x=>JSON.parse(JSON.stringify(x));const now="2026-11-30T05:00:00Z";
+ const item=(id,title)=>({id,title,synthetic:true});
+ const sample=[item("a","Example A"),item("b","Example B"),item("a","Example A"),item("a","Conflict"),{id:"bad",title:"Unmarked"}];
+ const first=collectFixture(registry,"release-notes",sample,now);
+ check("registry count",()=>validateRegistry(registry)===11);
+ check("duplicate ids rejected",()=>{let r=clone(registry);r.sources.push({...r.sources[0]});return throws(()=>validateRegistry(r));});
+ check("unsafe URL rejected",()=>{let r=clone(registry);r.sources[0].canonical_url="https://salesforce.com.evil.example/";return throws(()=>validateRegistry(r));});
+ check("automatic collection rejected",()=>{let r=clone(registry);r.sources[0].collection_enabled=true;return throws(()=>validateRegistry(r));});
+ check("unknown source rejected",()=>throws(()=>collectFixture(registry,"unknown",[],now)));
+ check("bad timestamp rejected",()=>throws(()=>collectFixture(registry,"help",[],"bad")));
+ check("duplicate accounting",()=>first.counts.accepted===2&&first.counts.rejected===3&&first.counts.input===first.counts.accepted+first.counts.rejected);
+ check("conflicting duplicate recorded",()=>first.rejected.some(x=>x.reason==="conflicting_duplicate"));
+ check("synthetic data never publishable",()=>first.records.every(x=>x.synthetic===true&&x.publishable===false));
+ check("provenance fields",()=>first.records.every(x=>x.source_id==="release-notes"&&x.observed_at===now));
+ const next=collectFixture(registry,"release-notes",[item("a","Example A revised"),item("c","Example C")],now);
+ const diff=reconcile(first.records,next.records);
+ check("added and changed detected",()=>diff.added.length===1&&diff.changed.length===1);
+ check("missing item preserved as not observed",()=>diff.not_observed.length===1&&diff.not_observed[0]==="release-notes:b");
+ check("idempotent reconciliation",()=>reconcile(first.records,first.records).unchanged.length===2);
+ check("non-fixture snapshot rejected",()=>throws(()=>reconcile([{key:"x",synthetic:false}],[])));
+ return tests;
+}
+const results=runTests(registry,validateRegistry,collectFixture,reconcile);
+console.log(JSON.stringify(results,null,2));
+if(results.some(x=>!x.pass))process.exitCode=1;
