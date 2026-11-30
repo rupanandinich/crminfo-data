@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-30T17:58:11.652Z",
+  "sources": [
+    {
+      "id": "salesforce-lwc-oss",
+      "name": "Lightning Web Components releases",
+      "url": "https://github.com/salesforce/lwc/releases",
+      "collection_method": "github_releases_api",
+      "coverage": "first_page_only",
+      "page_size": 20,
+      "status": "ok",
+      "checked_at": "2026-11-30T17:57:00.661Z",
+      "last_success_at": "2026-11-30T17:57:00.661Z",
+      "error": null,
+      "record_count": 20
+    }
+  ],
+  "items": [
+    {
+      "id": "salesforce-lwc-oss:455681248",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.6.1",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.6.1",
+      "version": "v9.6.1",
+      "published_at": "2026-11-23T16:25:07Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:451922556",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.6.0",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.6.0",
+      "version": "v9.6.0",
+      "published_at": "2026-11-19T20:59:38Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:428219990",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.3.11",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.3.11",
+      "version": "v9.3.11",
+      "published_at": "2026-10-29T18:01:20Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:425854488",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.5.3",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.5.3",
+      "version": "v9.5.3",
+      "published_at": "2026-10-27T18:47:44Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:419794731",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.5.2",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.5.2",
+      "version": "v9.5.2",
+      "published_at": "2026-10-21T16:31:58Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:413074082",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.5.1",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.5.1",
+      "version": "v9.5.1",
+      "published_at": "2026-10-14T18:57:12Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:393264941",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.3.10",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.3.10",
+      "version": "v9.3.10",
+      "published_at": "2026-09-21T20:15:42Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:385768021",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.3.9",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.3.9",
+      "version": "v9.3.9",
+      "published_at": "2026-09-09T18:53:49Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:382170300",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.3.8",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.3.8",
+      "version": "v9.3.8",
+      "published_at": "2026-09-03T16:23:42Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:381444978",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.4.3",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.4.3",
+      "version": "v9.4.3",
+      "published_at": "2026-09-02T17:21:54Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:380607312",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.4.2",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.4.2",
+      "version": "v9.4.2",
+      "published_at": "2026-09-01T15:07:40Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:370025231",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.3.7",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.3.7",
+      "version": "v9.3.7",
+      "published_at": "2026-08-13T15:37:56Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:369420041",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.4.1",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.4.1",
+      "version": "v9.4.1",
+      "published_at": "2026-08-12T17:40:38Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:368095224",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.4.0",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.4.0",
+      "version": "v9.4.0",
+      "published_at": "2026-08-10T17:41:02Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:357481873",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.3.6",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.3.6",
+      "version": "v9.3.6",
+      "published_at": "2026-07-21T16:26:40Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:355768493",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.3.5",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.3.5",
+      "version": "v9.3.5",
+      "published_at": "2026-07-17T15:31:27Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:332766819",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.3.4",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.3.4",
+      "version": "v9.3.4",
+      "published_at": "2026-06-01T20:56:18Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:315410727",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.2.2",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.2.2",
+      "version": "v9.2.2",
+      "published_at": "2026-04-29T19:43:42Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:314709288",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.1.5",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.1.5",
+      "version": "v9.1.5",
+      "published_at": "2026-04-28T16:28:53Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    },
+    {
+      "id": "salesforce-lwc-oss:312920943",
+      "source_id": "salesforce-lwc-oss",
+      "title": "LWC v9.2.1",
+      "url": "https://github.com/salesforce/lwc/releases/tag/v9.2.1",
+      "version": "v9.2.1",
+      "published_at": "2026-04-23T20:04:42Z",
+      "observed_at": "2026-11-30T17:57:00.661Z",
+      "prerelease": false
+    }
+  ]
+}
